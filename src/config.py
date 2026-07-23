@@ -33,3 +33,19 @@ TARGET_PRODUCTS = [
     "savings account",
     "money transfer",
 ]
+
+# ── Sampling ───────────────────────────────────────────────────────────────
+SAMPLE_SIZE = 12_000
+RANDOM_SEED = 42
+
+# ── Chunking ───────────────────────────────────────────────────────────────
+CHUNK_SIZE    = 500   # characters per chunk
+CHUNK_OVERLAP = 50    # overlap between consecutive chunks
+
+# ── Embedding model ────────────────────────────────────────────────────────
+# all-MiniLM-L6-v2: 384-dim, ~80MB, fast on CPU, strong semantic similarity
+EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+
+# ── Vector store ───────────────────────────────────────────────────────────
+CHROMA_COLLECTION = "cfpb_complaints"
+FAISS_INDEX_FILE  = VECTOR_STORE_DIR / "faiss_index"
