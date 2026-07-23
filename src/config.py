@@ -49,3 +49,27 @@ EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 # ── Vector store ───────────────────────────────────────────────────────────
 CHROMA_COLLECTION = "cfpb_complaints"
 FAISS_INDEX_FILE  = VECTOR_STORE_DIR / "faiss_index"
+
+# ── Retrieval ──────────────────────────────────────────────────────────────
+TOP_K = 5   # number of chunks returned per query
+
+# ── LLM ───────────────────────────────────────────────────────────────────
+LLM_MODEL          = os.getenv("LLM_MODEL", "google/flan-t5-base")
+LLM_MAX_NEW_TOKENS = 512
+LLM_TEMPERATURE    = 0.2
+
+# ── Prompt template ────────────────────────────────────────────────────────
+PROMPT_TEMPLATE = """You are a financial analyst assistant for CrediTrust Financial.
+Your task is to answer questions about customer complaints submitted by real consumers.
+Use ONLY the retrieved complaint excerpts provided below to formulate your answer.
+If the context does not contain enough information to answer the question, clearly state:
+"I don't have enough information in the retrieved complaints to answer this question."
+
+Do NOT make up information. Be concise, factual, and helpful.
+
+Retrieved Complaint Excerpts:
+{context}
+
+Question: {question}
+
+Answer:"""
