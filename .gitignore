@@ -1,0 +1,56 @@
+# ── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ───────────────────────────────────────────────────
+.venv/
+venv/
+ENV/
+
+# ── Jupyter ────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── Data files ────────────────────────────────────────────────────────────
+data/raw/
+data/processed/
+data/**/*.csv
+data/**/*.parquet
+data/**/*.json
+data/**/*.gz
+
+# ── Vector store (large binary index files) ───────────────────────────────
+vector_store/
+
+# ── Model cache ───────────────────────────────────────────────────────────
+models/
+*.bin
+*.safetensors
+*.onnx
+
+# ── Environment variables / secrets ───────────────────────────────────────
+.env
+.env.*
+
+# ── IDE ───────────────────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+
+# ── OS ────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Logs ──────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Assets (generated plots — keep source, ignore outputs) ────────────────
+assets/*.png
+assets/*.jpg
